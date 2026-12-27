@@ -914,6 +914,15 @@ ua_conn_setup(struct ua_conn *conn, struct ua_conn_attr *attr)
                    !*conn->errbuf ? curl_easy_strerror(ecode) : conn->errbuf);
         return ecode;
     }
+    
+    if ((ecode = curl_easy_setopt(conn->ehandle, CURLOPT_HTTPHEADER, conn->header))
+        != CURLE_OK)
+    {
+        logmod_log(ERROR, conn->ua->loggers.trace, "(CURLE code: %d) %s",
+                   ecode,
+                   !*conn->errbuf ? curl_easy_strerror(ecode) : conn->errbuf);
+        return ecode;
+    }
 }
 
 void
